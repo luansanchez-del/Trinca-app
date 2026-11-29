@@ -20,12 +20,12 @@ App de treino, dieta e incentivo. Cada dia é um triângulo com três lados (tre
 
 ## Versão web instalável (iPhone, Android e computador)
 
-Publicada no GitHub Pages pelo branch `gh-pages`. No iPhone: abrir no Safari → Compartilhar → Adicionar à Tela de Início. No Android: botão Instalar do próprio app ou menu do Chrome → Instalar app. Funciona offline.
+Publicada no GitHub Pages pelo GitHub Actions a cada atualização do `main`. No iPhone: abrir no Safari → Compartilhar → Adicionar à Tela de Início. No Android: botão Instalar do próprio app ou menu do Chrome → Instalar app. Funciona offline.
 
 ```bash
 python3 scripts/build-www.py
 python3 scripts/build-pwa.py      # gera pwa/
-# publicar: copie o conteúdo de pwa/ para o branch gh-pages
+# publicar: automático pelo GitHub Actions (.github/workflows/pages.yml) a cada push no main
 ```
 
 ## Gerar o APK
