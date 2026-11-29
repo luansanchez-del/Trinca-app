@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#0A0C0F">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head><body>
-<title>Trinca</title>
+<title>Trinca Builder</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -250,7 +250,9 @@ h1{font-style:italic;font-size:30px} h2{font-size:24px;line-height:1.05} h3{font
 .card{border-color:var(--line)}
 .stat b{font-size:34px;font-style:italic}
 .stat span,.leg,.task .grow{font-size:14.5px}
-.brand h1{font-size:28px}
+.brand h1{font-size:28px;white-space:nowrap}
+.brand h1 .bld{color:var(--accent)}
+@media (max-width:400px){.brand h1{font-size:24px}}
 .brand .eyebrow{font-size:10.5px}
 .hero{background:radial-gradient(120% 90% at 100% 0%, rgba(255,107,44,.22), transparent 55%), var(--hero-bg);border:1px solid var(--line)}
 .hero::after{display:none}
@@ -334,7 +336,7 @@ h1{font-style:italic;font-size:30px} h2{font-size:24px;line-height:1.05} h3{font
   <header class="top">
     <div class="brand">
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1E232A"/><g transform="translate(50 50) skewX(-8) translate(-50 -50)"><path d="M50 16 Q53.5 16 55.6 19.8 L83.6 71.8 Q86.4 78 79.6 79 L20.4 79 Q13.6 78 16.4 71.8 L44.4 19.8 Q46.5 16 50 16Z" fill="#FF6B2C"/><path d="M35.5 44 H65.5 L63.3 52.5 H54.6 L49.6 72 H40.6 L45.6 52.5 H33.3Z" fill="#14171C"/></g></svg>
-      <div><h1>Trinca</h1><div class="eyebrow">Treino · Dieta · Incentivo</div></div>
+      <div><h1>Trinca <span class="bld">Builder</span></h1><div class="eyebrow">Treino · Dieta · Incentivo</div></div>
     </div>
     <div class="date" id="today-label"></div>
   </header>

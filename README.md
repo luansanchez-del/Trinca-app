@@ -1,4 +1,4 @@
-# Trinca
+# Trinca Builder
 
 App de treino, dieta e incentivo. Cada dia é um triângulo com três lados (treino, dieta e água) e o objetivo é fechar os três.
 
