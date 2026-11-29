@@ -59,11 +59,15 @@ Sem a mesma chave, o Android não instala a versão nova por cima da antiga.
 
 O APK abre pelo carregador `www/index.html`, que escolhe a versão mais nova entre a embutida (`www/app.html`) e a última baixada do GitHub Pages (`app-android.html`). Ao abrir com internet, o app confere se há versão nova, baixa e mostra "Atualização pronta". Os dados continuam no mesmo lugar. Só é preciso um APK novo quando mudar algo nativo (permissões, ícone, nome).
 
+## Conta e nuvem (Firebase)
+
+Login por e-mail e senha no app web e no APK. Projeto Firebase `trinca-builder` (configuração em `firebase-config.json`, que não é segredo). Cada conta guarda seus dados em `users/{uid}` (campo `s`, o estado do app em JSON) e, se a pessoa ligar a opção, fotos comprimidas em `users/{uid}/fotos`. As regras em `firestore.rules` permitem a cada pessoa ler e escrever só os próprios dados; publique-as em Firestore → Regras sempre que mudarem.
+
 ## Diferenças entre o link do Claude e o APK
 
 | Recurso | claude.ai | APK |
 |---|---|---|
-| Dados | Na conta do Claude | No celular (use o Backup na aba Progresso) |
+| Dados | Na conta do Claude | No celular, ou na conta Trinca Builder (Firebase) com login |
 | Coach | Claude | Offline, a partir dos dados do dia |
 | Spotify | Conector: tocando agora, busca e criar playlist | Abre busca e playlists no app do Spotify |
 
