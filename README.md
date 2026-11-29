@@ -18,6 +18,16 @@ App de treino, dieta e incentivo. Cada dia é um triângulo com três lados (tre
 | `android/` | Projeto Android (Capacitor 7). |
 | `scripts/build-www.py` | Gera `www/index.html` a partir de `web/trinca.html`. |
 
+## Versão web instalável (iPhone, Android e computador)
+
+Publicada no GitHub Pages pelo branch `gh-pages`. No iPhone: abrir no Safari → Compartilhar → Adicionar à Tela de Início. No Android: botão Instalar do próprio app ou menu do Chrome → Instalar app. Funciona offline.
+
+```bash
+python3 scripts/build-www.py
+python3 scripts/build-pwa.py      # gera pwa/
+# publicar: copie o conteúdo de pwa/ para o branch gh-pages
+```
+
 ## Gerar o APK
 
 Requisitos: Node 20+, JDK 21 e Android SDK (platform 35 e build-tools 35).

@@ -12,3 +12,4 @@ android/capacitor-cordova-android-plugins/build/
 android/.idea/
 CHAVE-DE-ASSINATURA.txt
 .DS_Store
+pwa/
