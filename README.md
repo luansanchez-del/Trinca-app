@@ -1,0 +1,58 @@
+# Trinca
+
+App de treino, dieta e incentivo. Cada dia é um triângulo com três lados (treino, dieta e água) e o objetivo é fechar os três.
+
+- **Objetivos:** emagrecer, recomposição (perder gordura e ganhar músculo), ganhar massa, manter e condicionar, e gestação.
+- **Treino por nível:** iniciante (corpo todo), intermediário (superiores e inferiores) e avançado (empurrar, puxar e pernas), ajustado aos dias e minutos disponíveis.
+- **Corpo:** medidas, % de gordura estimado, plano com calorias e proteína, prazo e projeção semana a semana se seguir o plano à risca.
+- **Gestação:** ganho de peso recomendado por semana, dieta por trimestre, treino próprio, dicas e sinais de alerta.
+- **Incentivo:** pontos, níveis, sequência de dias, conquistas e coach.
+- **Música:** playlists do Spotify por treino.
+
+## Estrutura
+
+| Pasta | O que é |
+|---|---|
+| `web/trinca.html` | Código-fonte do app (versão publicada no claude.ai). Edite aqui. |
+| `www/` | App empacotado no Android. `index.html` é gerado a partir de `web/`. Fontes locais em `www/fonts/`. |
+| `android/` | Projeto Android (Capacitor 7). |
+| `scripts/build-www.py` | Gera `www/index.html` a partir de `web/trinca.html`. |
+
+## Gerar o APK
+
+Requisitos: Node 20+, JDK 21 e Android SDK (platform 35 e build-tools 35).
+
+```bash
+npm install
+python3 scripts/build-www.py      # atualiza www/index.html
+npx cap sync android
+cd android
+./gradlew assembleRelease         # APK em android/app/build/outputs/apk/release/
+```
+
+Antes de lançar uma versão nova, aumente `versionCode` e `versionName` em `android/app/build.gradle`.
+
+### Assinatura
+
+O APK de release é assinado com a chave `trinca-release.jks`, que **não fica no repositório**. Para assinar, coloque a chave na raiz do projeto e crie `android/keystore.properties`:
+
+```
+storeFile=../../trinca-release.jks
+storePassword=SUA_SENHA
+keyAlias=trinca
+keyPassword=SUA_SENHA
+```
+
+Sem a mesma chave, o Android não instala a versão nova por cima da antiga.
+
+## Diferenças entre o link do Claude e o APK
+
+| Recurso | claude.ai | APK |
+|---|---|---|
+| Dados | Na conta do Claude | No celular (use o Backup na aba Progresso) |
+| Coach | Claude | Offline, a partir dos dados do dia |
+| Spotify | Conector: tocando agora, busca e criar playlist | Abre busca e playlists no app do Spotify |
+
+## Aviso
+
+As projeções usam fórmulas padrão (Mifflin-St Jeor, Marinha dos EUA e Institute of Medicine para gestação) e são estimativas. Não substituem acompanhamento médico, nutricional ou pré-natal.

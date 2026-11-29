@@ -1,0 +1,6 @@
+{
+  "appId": "app.trinca.fitness",
+  "appName": "Trinca",
+  "webDir": "www",
+  "android": { "adjustMarginsForEdgeToEdge": "force", "backgroundColor": "#111821" }
+}
