@@ -2111,9 +2111,10 @@ async function phAdopt(uid){
   try { const all = await phTx("readonly", st => st.getAll());
     for (const r of all || []) if (!r.owner || r.owner === "local") await phTx("readwrite", st => st.put({ ...r, owner: uid })); } catch {}
 }
-let photoSyncing = false;
+let photoSyncing = false, photoAgain = false;
 async function syncPhotos(){
-  if (!CLOUD.user || !S.fotosNuvem || photoSyncing) return;
+  if (!CLOUD.user || !S.fotosNuvem) return;
+  if (photoSyncing) { photoAgain = true; return; }
   photoSyncing = true;
   try {
     const uid = CLOUD.user.uid, col = userRef().collection("fotos");
@@ -2132,7 +2133,7 @@ async function syncPhotos(){
     }
     await phLoad();
   } catch (e) { CLOUD.err = cloudErr(e); renderAcct(); }
-  finally { photoSyncing = false; }
+  finally { photoSyncing = false; if (photoAgain) { photoAgain = false; syncPhotos(); } }
 }
 async function photosCloudOff(){
   const col = userRef().collection("fotos");
