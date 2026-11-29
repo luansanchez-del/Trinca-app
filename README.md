@@ -55,6 +55,10 @@ keyPassword=SUA_SENHA
 
 Sem a mesma chave, o Android não instala a versão nova por cima da antiga.
 
+## Atualização automática do APK
+
+O APK abre pelo carregador `www/index.html`, que escolhe a versão mais nova entre a embutida (`www/app.html`) e a última baixada do GitHub Pages (`app-android.html`). Ao abrir com internet, o app confere se há versão nova, baixa e mostra "Atualização pronta". Os dados continuam no mesmo lugar. Só é preciso um APK novo quando mudar algo nativo (permissões, ícone, nome).
+
 ## Diferenças entre o link do Claude e o APK
 
 | Recurso | claude.ai | APK |

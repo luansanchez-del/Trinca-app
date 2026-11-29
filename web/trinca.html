@@ -410,6 +410,27 @@ const QUICK = [
 
 let S = DEFAULT();
 const IS_APP = !!window.Capacitor?.isNativePlatform?.();
+/* APK: confere no GitHub Pages se há versão nova e guarda para a próxima abertura */
+const REMOTE_APP = "https://luansanchez-del.github.io/Trinca-app/app-android.html";
+async function checkUpdate(){
+  if (!IS_APP) return;
+  const buildOf = h => +((h || "").match(/name="trinca-build" content="(\d+)"/) || [])[1] || 0;
+  const cur = +(document.querySelector('meta[name="trinca-build"]')?.content || 0);
+  try {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+    const r = await fetch(REMOTE_APP + "?t=" + Date.now(), { cache: "no-store", signal: ctl.signal }); clearTimeout(tm);
+    if (!r.ok) return;
+    const html = await r.text();
+    if (!/id="view"/.test(html) || buildOf(html) <= cur) return;
+    localStorage.setItem("trinca-remote-html", html);
+    showUpdateReady();
+  } catch {}
+}
+function showUpdateReady(){
+  const t = $("#toast"); t.innerHTML = 'Atualização pronta <button class="btn small" id="upd-go" style="margin-left:10px;background:var(--accent);border-color:var(--accent);color:var(--on-accent)">Atualizar</button>';
+  t.hidden = false; clearTimeout(toastT);
+  $("#upd-go").onclick = () => location.reload();
+}
 let bkConfirm = false, bkDraft = "";
 function openExternal(url){ if (IS_APP) location.href = url; else { const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.click(); } }
 if (IS_APP) document.addEventListener("click", e => { const a = e.target.closest('a[target="_blank"]'); if (a && /^https:\/\//.test(a.href)) { e.preventDefault(); location.href = a.href; } }, true);
@@ -540,6 +561,7 @@ async function boot(){
   phLoad();
   setNote("Carregando seus dados…");
   const claude = window.claude;
+  if (IS_APP) setTimeout(checkUpdate, 1500);
   if (!claude?.use) { spot.state = "unavailable"; setNote(); return; }
   initCoach(); initSpotify();
   try {

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Gera a versão web instalável (PWA) em pwa/ a partir de www/ (rode build-www.py antes).
+"""Gera a versão web instalável (PWA) em pwa/ a partir de www/app.html (rode build-www.py antes).
+
+Também publica app-android.html, que o APK baixa para se atualizar sozinho.
 
 Publicada no GitHub Pages pelo branch gh-pages. Funciona no iPhone, Android e computador.
 """
@@ -14,7 +16,9 @@ out.mkdir()
 shutil.copytree(root / "www" / "fonts", out / "fonts")
 shutil.copytree(root / "pwa-src" / "icons", out / "icons")
 
-html = (root / "www" / "index.html").read_text(encoding="utf-8")
+html = (root / "www" / "app.html").read_text(encoding="utf-8")
+# cópia usada pelo APK para se atualizar sozinho
+shutil.copy(root / "www" / "app.html", out / "app-android.html")
 head_extra = """<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
