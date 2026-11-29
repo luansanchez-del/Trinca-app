@@ -14,6 +14,7 @@ if out.exists():
     shutil.rmtree(out)
 out.mkdir()
 shutil.copytree(root / "www" / "fonts", out / "fonts")
+shutil.copytree(root / "www" / "vendor", out / "vendor")
 shutil.copytree(root / "pwa-src" / "icons", out / "icons")
 
 html = (root / "www" / "app.html").read_text(encoding="utf-8")

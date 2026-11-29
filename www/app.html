@@ -1,8 +1,18 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A0C0F">
-<meta name="trinca-build" content="1795989229">
+<meta name="trinca-build" content="1795990241">
 <style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A0C0F}img{max-width:100%}[hidden]{display:none!important}</style>
+<script>
+window.TRINCA_FB = {"apiKey": "AIzaSyChl8uw4ujvFMA0QGCYiS-1Gk02txqr1Bg", "authDomain": "trinca-builder.firebaseapp.com", "projectId": "trinca-builder", "storageBucket": "trinca-builder.firebasestorage.app", "messagingSenderId": "217839796377", "appId": "1:217839796377:web:b398a3bd909ee159a1b808"};
+window.trincaFbReady = (async () => {
+  const load = src => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  for (const f of ["firebase-app-compat.js", "firebase-auth-compat.js", "firebase-firestore-compat.js"]) {
+    try { await load("vendor/" + f); } catch { await load("https://luansanchez-del.github.io/Trinca-app/vendor/" + f); }
+  }
+  return window.firebase;
+})().catch(() => null);
+</script>
 </head><body>
 <title>Trinca Builder</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -215,6 +225,34 @@ input[type=range]{width:100%;accent-color:var(--dieta)}
 .ph-grid figcaption{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:600;color:#fff;background:rgba(17,24,33,.7);padding:2px 7px;border-radius:999px}
 .ph-x{position:absolute;top:5px;right:5px;border:0;width:26px;height:26px;border-radius:50%;background:rgba(17,24,33,.7);color:#fff;font-size:16px;line-height:1;padding:0}
 .ph-x.confirm{width:auto;padding:0 9px;border-radius:999px;background:var(--treino);font-size:12px;font-weight:600}
+/* Conta */
+.acct-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:17px;padding:0;flex:none;position:relative}
+.acct-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.acct-btn.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.acct-btn.on::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:var(--dieta);border:2px solid var(--bg)}
+.acct-btn.bad::after{background:var(--gold)}
+#acct{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px)}
+.acct-sheet{position:relative;width:100%;max-width:560px;max-height:92%;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:22px max(18px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.acct-x{position:absolute;top:14px;right:14px}
+.acct-sheet input[type=email],.acct-sheet input[type=password]{background:var(--sunk);border:1px solid transparent;border-radius:10px;padding:11px 12px;width:100%;font:inherit;color:inherit}
+.acct-sheet input:focus{border-color:var(--accent);outline:none}
+.acct-toggle{display:flex;gap:10px;align-items:flex-start;background:var(--sunk);border-radius:12px;padding:12px;cursor:pointer}
+.acct-toggle input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.acct-toggle span{display:flex;flex-direction:column;gap:2px}
+.acct-toggle small{font-size:12.5px;color:var(--muted)}
+.acct-err{margin:0;color:#ff8a7a;font-size:14px}
+.acct-ok{margin:0;color:var(--dieta);font-size:14px}
+.acct-sync{margin:0;font-size:13.5px;color:var(--dieta);font-weight:600}
+.acct-sync.bad{color:var(--gold)}
+.acct-link{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:14px;padding:4px 0;align-self:flex-start;font-family:var(--f-body)}
+.danger-txt{color:#ff8a7a}
+.btn.danger{background:#d9362b;border-color:#d9362b;color:#fff}
+.acct-warn{background:color-mix(in srgb,#d9362b 14%,var(--sunk));border:1px solid color-mix(in srgb,#d9362b 40%,var(--line));border-radius:12px;padding:12px;font-size:14px}
+.acct-pol summary{cursor:pointer;color:var(--muted);font-size:14px}
+.acct-pol p{font-size:13.5px;color:var(--muted);margin:8px 0}
+.acct-banner{display:flex;align-items:center;gap:10px;padding:14px;border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.acct-banner b{display:block;font-family:var(--f-display);text-transform:uppercase;font-size:17px}
+.acct-banner span{font-size:13px;color:var(--muted)}
 /* Música */
 .spot-box{background:var(--sunk);border-radius:14px;padding:12px;margin:6px 0 12px}
 .pl{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
@@ -339,7 +377,7 @@ h1{font-style:italic;font-size:30px} h2{font-size:24px;line-height:1.05} h3{font
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1E232A"/><g transform="translate(50 50) skewX(-8) translate(-50 -50)"><path d="M50 16 Q53.5 16 55.6 19.8 L83.6 71.8 Q86.4 78 79.6 79 L20.4 79 Q13.6 78 16.4 71.8 L44.4 19.8 Q46.5 16 50 16Z" fill="#FF6B2C"/><path d="M35.5 44 H65.5 L63.3 52.5 H54.6 L49.6 72 H40.6 L45.6 52.5 H33.3Z" fill="#14171C"/></g></svg>
       <div><h1>Trinca <span class="bld">Builder</span></h1><div class="eyebrow">Treino · Dieta · Incentivo</div></div>
     </div>
-    <div class="date" id="today-label"></div>
+    <div class="row" style="gap:8px;flex-wrap:nowrap"><div class="date" id="today-label"></div><button class="acct-btn" id="acct-btn" hidden></button></div>
   </header>
   <main id="view"></main>
   <p class="note" id="save-note" style="margin-top:18px"></p>
@@ -353,6 +391,7 @@ h1{font-style:italic;font-size:30px} h2{font-size:24px;line-height:1.05} h3{font
   <button data-tab="progresso"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progresso</button>
 </nav></div>
 <div id="play" hidden role="dialog" aria-label="Modo treino"></div>
+<div id="acct" hidden role="dialog" aria-label="Conta"><div class="acct-sheet"><button class="pl-close acct-x" id="acct-close" aria-label="Fechar">×</button><div id="acct-body" class="stack" style="gap:12px"></div></div></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -528,7 +567,7 @@ function trim(){
   if (S.pesos.length > 400) S.pesos = S.pesos.slice(-400);
 }
 function persist(){
-  dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 700);
+  S._v = Date.now(); dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 700);
 }
 async function flush(){
   if (saving) { saveTimer = setTimeout(flush, 400); return; }
@@ -538,6 +577,7 @@ async function flush(){
   try {
     if (store) await store.set(body);
     try { localStorage.setItem("trinca", JSON.stringify(body)); } catch {}
+    if (typeof CLOUD !== "undefined" && CLOUD.user && !CLOUD.conflict) pushCloud().catch(e => { CLOUD.err = cloudErr(e); renderAcct(); });
     setNote();
   } catch (e) {
     setNote("Não consegui salvar agora. Vou tentar de novo na próxima alteração.");
@@ -556,7 +596,7 @@ function merge(data){
     gest: { ...base.gest, ...(data.gest || {}) } };
 }
 function setNote(msg){
-  $("#save-note").textContent = msg || (IS_APP ? "Seus dados ficam salvos neste celular. Use o Backup na aba Progresso para levar para outro aparelho." : mode === "db"
+  $("#save-note").textContent = msg || (typeof CLOUD !== "undefined" && CLOUD.user ? "Seus dados ficam salvos na sua conta e neste aparelho." : IS_APP ? "Seus dados ficam salvos neste celular. Use o Backup na aba Progresso para levar para outro aparelho." : mode === "db"
     ? "Seus dados ficam salvos na sua conta e só você os vê."
     : "Seus dados ficam salvos só neste navegador.");
 }
@@ -564,6 +604,7 @@ async function boot(){
   try { const raw = localStorage.getItem("trinca"); if (raw) S = merge(JSON.parse(raw)); } catch {}
   render();
   phLoad();
+  initCloud();
   setNote("Carregando seus dados…");
   const claude = window.claude;
   if (IS_APP) setTimeout(checkUpdate, 1500);
@@ -631,6 +672,7 @@ function vHoje(){
         <div class="tchips"><span>${exN} exercícios</span><span>~${S.perfil.minutos || 60} min</span>${groups.map(g => `<span>${esc(g)}</span>`).join("")}</div>
         <button class="btn go" data-play="${plan}">${done ? `Continuar treino · ${done}/${exN}` : "Iniciar treino"}</button></section>`;
   return `<div class="stack">
+    ${acctBanner()}
     ${todayCard}
     <section class="card hero">
       ${triangle(s, d)}
@@ -1415,7 +1457,9 @@ function render(){
   const v = $("#view");
   v.innerHTML = tab === "hoje" ? vHoje() : tab === "treino" ? vTreino() : tab === "dieta" ? vDieta() : tab === "corpo" ? vCorpo() : vProgresso();
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false"));
+  if (typeof CLOUD !== "undefined") { const b = $("#acct-btn"); if (b && b.hidden === CLOUD.ready) renderAcct(); }
 }
+function goAcct(){ try { renderAcct(); } catch {} }
 function go(t){ tab = t; if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t); render(); window.scrollTo(0, 0); }
 
 /* ---------- ações ---------- */
@@ -1878,7 +1922,7 @@ async function phLoad(){
     const all = await phTx("readonly", st => st.getAll());
     for (const u of Object.values(PH.urls)) URL.revokeObjectURL(u);
     PH.urls = {};
-    PH.list = (all || []).map(({ blob, ...m }) => { PH.urls[m.id] = URL.createObjectURL(blob); return m; })
+    PH.list = (all || []).filter(r => (r.owner || "local") === ownerKey()).map(({ blob, ...m }) => { PH.urls[m.id] = URL.createObjectURL(blob); return m; })
       .sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : x.ts - y.ts);
     PH.ok = true;
   } catch { PH.ok = false; }
@@ -1901,14 +1945,17 @@ async function phAdd(file){
   try {
     const blob = await phCompress(file);
     const id = uid() + Date.now().toString(36);
-    await phTx("readwrite", st => st.put({ id, d, pose: PH.addPose, ts: Date.now(), blob }));
+    await phTx("readwrite", st => st.put({ id, d, pose: PH.addPose, ts: Date.now(), blob, owner: ownerKey(), cloud: false }));
+    if (CLOUD.user && S.fotosNuvem) setTimeout(syncPhotos, 300);
     PH.pose = PH.addPose; PH.b = id; PH.a = null; PH.addDate = null;
     await phLoad(); toast("Foto salva neste aparelho");
   } catch { toast("Não consegui salvar a foto. Tente outra imagem."); }
   finally { PH.busy = false; render(); }
 }
 async function phDelete(id){
-  try { await phTx("readwrite", st => st.delete(id)); } catch {}
+  try { const rec = await phTx("readonly", st => st.get(id));
+    if (rec?.cloud && CLOUD.user) await userRef().collection("fotos").doc(id).delete().catch(() => {});
+    await phTx("readwrite", st => st.delete(id)); } catch {}
   if (PH.a === id) PH.a = null; if (PH.b === id) PH.b = null; PH.del = null;
   await phLoad(); toast("Foto apagada");
 }
@@ -1988,10 +2035,256 @@ function fotosCard(gest){
         <figcaption>${fmtD(p.d)}${gw(p.d)}</figcaption>
         ${PH.del === p.id ? `<button class="ph-x confirm" data-ph-del="${p.id}">Apagar?</button>` : `<button class="ph-x" data-ph-ask="${p.id}" aria-label="Apagar foto de ${fmtD(p.d)}">×</button>`}
       </figure>`).join("")}</div>
-      <p class="note" style="margin:8px 0 0">Toque numa foto para usar como "depois". As fotos ficam só neste aparelho: não vão para a nuvem nem para o backup.</p></div>`
-    : `<p class="note" style="margin:0">As fotos ficam só neste aparelho: não vão para a nuvem nem para o backup.</p>`}
+      <p class="note" style="margin:8px 0 0">Toque numa foto para usar como "depois". ${CLOUD.user && S.fotosNuvem ? "Suas fotos estão guardadas na sua conta, visíveis só para você." : "As fotos ficam só neste aparelho: não vão para a nuvem nem para o backup."}</p></div>`
+    : `<p class="note" style="margin:0">${CLOUD.user && S.fotosNuvem ? "Suas fotos estão guardadas na sua conta, visíveis só para você." : "As fotos ficam só neste aparelho: não vão para a nuvem nem para o backup."}</p>`}
   </section>`;
 }
+
+/* ---------- conta e nuvem (Firebase): só no app web e no APK ---------- */
+const CLOUD = { ready: false, fb: null, auth: null, db: null, user: null, unsub: null, syncAt: 0, err: "", msg: "",
+  busy: false, conflict: null, view: "criar", open: false, del: false, fotosOff: false, bannerOff: false, policy: false };
+try { CLOUD.bannerOff = localStorage.getItem("trinca-conta-banner") === "1"; } catch {}
+const ownerKey = () => CLOUD.user ? CLOUD.user.uid : "local";
+const hasData = x => !!(Object.keys(x.dias || {}).length || (x.pesos || []).length || (x.medidas || []).length || x.perfil?.ok);
+function cloudErr(e){
+  const c = e?.code || "";
+  const M = {
+    "auth/invalid-email": "E-mail inválido.", "auth/missing-password": "Digite a senha.",
+    "auth/weak-password": "A senha precisa ter pelo menos 6 caracteres.",
+    "auth/email-already-in-use": "Já existe uma conta com esse e-mail. Toque em Entrar.",
+    "auth/invalid-credential": "E-mail ou senha incorretos.", "auth/invalid-login-credentials": "E-mail ou senha incorretos.",
+    "auth/wrong-password": "E-mail ou senha incorretos.", "auth/user-not-found": "E-mail ou senha incorretos.",
+    "auth/too-many-requests": "Muitas tentativas seguidas. Espere alguns minutos.",
+    "auth/network-request-failed": "Sem internet agora. Tente de novo quando conectar.",
+    "auth/requires-recent-login": "Por segurança, digite sua senha de novo.",
+    "auth/missing-email": "Digite o seu e-mail.",
+    "permission-denied": "A nuvem recusou o acesso: as regras de segurança do banco ainda não foram publicadas.",
+    "unavailable": "Sem conexão com a nuvem. Seus dados ficam no aparelho e sobem quando a internet voltar.",
+  };
+  return M[c] || "Algo deu errado. Tente de novo.";
+}
+async function initCloud(){
+  if (!window.trincaFbReady || !window.TRINCA_FB) return;
+  const firebase = await window.trincaFbReady; if (!firebase) return;
+  try { CLOUD.fb = firebase; if (!firebase.apps.length) firebase.initializeApp(window.TRINCA_FB);
+    CLOUD.auth = firebase.auth(); CLOUD.db = firebase.firestore(); } catch { return; }
+  CLOUD.ready = true; render();
+  CLOUD.auth.onAuthStateChanged(u => onUser(u));
+}
+const userRef = () => CLOUD.db.collection("users").doc(CLOUD.user.uid);
+async function onUser(u){
+  CLOUD.unsub?.(); CLOUD.unsub = null; CLOUD.user = u; CLOUD.err = "";
+  if (!u) { await phLoad(); renderAcct(); render(); return; }
+  try {
+    await phAdopt(u.uid);
+    const snap = await userRef().get();
+    const d = snap.exists ? snap.data() : null;
+    if (!d || !d.s) { S._owner = u.uid; S._v = S._v || Date.now(); await pushCloud(); }
+    else {
+      const remote = merge(JSON.parse(d.s));
+      if (S._owner === u.uid) { if ((d.v || 0) > (S._v || 0)) applyRemote(remote); else if ((S._v || 0) > (d.v || 0)) await pushCloud(); }
+      else if (!hasData(S)) applyRemote(remote);
+      else { CLOUD.conflict = remote; CLOUD.open = true; }
+    }
+    CLOUD.syncAt = Date.now();
+    subscribe();
+    syncPhotos();
+  } catch (e) { CLOUD.err = cloudErr(e); }
+  await phLoad(); renderAcct(); render();
+}
+function applyRemote(remote){
+  S = remote; S._owner = CLOUD.user.uid; projWeek = null;
+  try { localStorage.setItem("trinca", JSON.stringify(S)); } catch {}
+}
+async function pushCloud(){
+  if (!CLOUD.user || CLOUD.conflict) return;
+  S._owner = CLOUD.user.uid; if (!S._v) S._v = Date.now();
+  await userRef().set({ s: JSON.stringify(S), v: S._v, updatedAt: CLOUD.fb.firestore.FieldValue.serverTimestamp() }, { merge: true });
+  CLOUD.syncAt = Date.now(); CLOUD.err = ""; renderAcct();
+}
+function subscribe(){
+  CLOUD.unsub = userRef().onSnapshot(sn => {
+    if (!sn.exists || sn.metadata.hasPendingWrites) return;
+    const d = sn.data();
+    if (d.s && (d.v || 0) > (S._v || 0) && !CLOUD.conflict) { applyRemote(merge(JSON.parse(d.s))); render(); syncPhotos(); }
+    CLOUD.syncAt = Date.now(); renderAcct();
+  }, e => { CLOUD.err = cloudErr(e); renderAcct(); });
+}
+/* fotos na nuvem: comprimidas, uma por documento, só da própria conta */
+async function blobToB64(blob){
+  let src; try { src = await createImageBitmap(blob); } catch { return null; }
+  const k = Math.min(1, 800 / Math.max(src.width, src.height));
+  const c = document.createElement("canvas"); c.width = Math.round(src.width * k); c.height = Math.round(src.height * k);
+  c.getContext("2d").drawImage(src, 0, 0, c.width, c.height);
+  let url = c.toDataURL("image/jpeg", 0.72); if (url.length > 850000) url = c.toDataURL("image/jpeg", 0.5);
+  return url.length > 880000 ? null : url.split(",")[1];
+}
+function b64ToBlob(b64){ const bin = atob(b64), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: "image/jpeg" }); }
+async function phAdopt(uid){
+  try { const all = await phTx("readonly", st => st.getAll());
+    for (const r of all || []) if (!r.owner || r.owner === "local") await phTx("readwrite", st => st.put({ ...r, owner: uid })); } catch {}
+}
+let photoSyncing = false;
+async function syncPhotos(){
+  if (!CLOUD.user || !S.fotosNuvem || photoSyncing) return;
+  photoSyncing = true;
+  try {
+    const uid = CLOUD.user.uid, col = userRef().collection("fotos");
+    const all = (await phTx("readonly", st => st.getAll())) || [];
+    const mine = all.filter(r => r.owner === uid);
+    for (const r of mine.filter(r => !r.cloud)) {
+      const img = await blobToB64(r.blob); if (!img) continue;
+      await col.doc(r.id).set({ d: r.d, pose: r.pose, ts: r.ts, img });
+      await phTx("readwrite", st => st.put({ ...r, cloud: true }));
+    }
+    const have = new Set(all.map(r => r.id));
+    const snap = await col.get();
+    for (const doc of snap.docs) if (!have.has(doc.id)) {
+      const x = doc.data();
+      await phTx("readwrite", st => st.put({ id: doc.id, d: x.d, pose: x.pose, ts: x.ts, blob: b64ToBlob(x.img), owner: uid, cloud: true }));
+    }
+    await phLoad();
+  } catch (e) { CLOUD.err = cloudErr(e); renderAcct(); }
+  finally { photoSyncing = false; }
+}
+async function photosCloudOff(){
+  const col = userRef().collection("fotos");
+  const snap = await col.get();
+  for (const doc of snap.docs) await doc.ref.delete();
+  const all = (await phTx("readonly", st => st.getAll())) || [];
+  for (const r of all.filter(r => r.owner === CLOUD.user.uid && r.cloud)) await phTx("readwrite", st => st.put({ ...r, cloud: false }));
+}
+async function cloudSignOut(){
+  try { await pushCloud(); } catch {}
+  CLOUD.unsub?.(); CLOUD.unsub = null;
+  await CLOUD.auth.signOut();
+  S = DEFAULT(); try { localStorage.removeItem("trinca"); } catch {}
+  CLOUD.open = false; render(); renderAcct(); toast("Você saiu. Seus dados estão guardados na sua conta.");
+}
+async function cloudDelete(pw){
+  const u = CLOUD.user;
+  await u.reauthenticateWithCredential(CLOUD.fb.auth.EmailAuthProvider.credential(u.email, pw));
+  CLOUD.unsub?.(); CLOUD.unsub = null;
+  const fotos = await userRef().collection("fotos").get();
+  for (const doc of fotos.docs) await doc.ref.delete();
+  await userRef().delete();
+  const all = (await phTx("readonly", st => st.getAll())) || [];
+  for (const r of all.filter(r => r.owner === u.uid)) await phTx("readwrite", st => st.delete(r.id));
+  await u.delete();
+  S = DEFAULT(); try { localStorage.removeItem("trinca"); } catch {}
+  CLOUD.open = false; CLOUD.del = false; await phLoad(); render(); renderAcct();
+  toast("Conta e dados apagados.");
+}
+const POLICY = `<p><b>O que guardamos:</b> seu e-mail e os dados que você registra no app (treinos, cargas, dieta, água, peso, medidas, objetivo, informações de gestação e, só se você ligar a opção, fotos do corpo).</p>
+<p><b>Para quê:</b> mostrar seu progresso e manter seus dados salvos entre aparelhos. Não usamos para propaganda e não vendemos nem compartilhamos com ninguém.</p>
+<p><b>Onde:</b> no Google Firebase, com acesso restrito à sua conta. Nem outros usuários nem terceiros conseguem ver seus dados.</p>
+<p><b>Dados de saúde:</b> peso, medidas e gestação são dados sensíveis pela LGPD. Você só cria a conta se concordar com o uso deles para o funcionamento do app.</p>
+<p><b>Seus direitos:</b> você pode ver, corrigir, exportar (Backup) e apagar tudo a qualquer momento em Conta → Apagar minha conta.</p>
+<p>As orientações do app são gerais e não substituem médico, nutricionista ou pré-natal.</p>`;
+function acctBody(){
+  if (!CLOUD.ready) return "";
+  const u = CLOUD.user, err = CLOUD.err ? `<p class="acct-err">${esc(CLOUD.err)}</p>` : "", msg = CLOUD.msg ? `<p class="acct-ok">${esc(CLOUD.msg)}</p>` : "";
+  if (u && CLOUD.conflict) return `<h2>Qual versão usar?</h2>
+    <p class="muted">Este aparelho já tem dados, e a sua conta também. Escolha qual manter. A outra será substituída.</p>
+    <div class="stack" style="gap:8px"><button class="btn primary" id="acct-use-cloud">Usar os dados da conta</button>
+    <button class="btn" id="acct-use-device">Usar os dados deste aparelho</button></div>`;
+  if (u) {
+    const t = CLOUD.syncAt ? new Date(CLOUD.syncAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "";
+    return `<div class="eyebrow">Sua conta</div><h2 style="word-break:break-all;text-transform:none;font-style:normal">${esc(u.email)}</h2>
+      <p class="acct-sync ${CLOUD.err ? "bad" : ""}">${CLOUD.err ? "Não sincronizado" : `Sincronizado${t ? ` às ${t}` : ""}`}</p>${err}${msg}
+      <p class="muted" style="margin:0">Treinos, dieta, medidas e pontos ficam salvos na sua conta. Entre com o mesmo e-mail em outro aparelho e está tudo lá.</p>
+      <label class="acct-toggle" for="acct-fotos"><input type="checkbox" id="acct-fotos" ${S.fotosNuvem ? "checked" : ""}>
+        <span><b>Guardar minhas fotos na nuvem</b><small>Fotos de evolução comprimidas e visíveis só para você. Desligado: ficam só neste aparelho.</small></span></label>
+      ${CLOUD.fotosOff ? `<div class="acct-warn">Desligar apaga as fotos da nuvem. As que estão neste aparelho continuam.<div class="row" style="margin-top:8px"><button class="btn small" id="acct-fotos-cancel">Cancelar</button><button class="btn small danger" id="acct-fotos-off">Desligar e apagar da nuvem</button></div></div>` : ""}
+      <div class="row" style="margin-top:4px"><button class="btn" id="acct-logout">Sair</button></div>
+      <details class="acct-pol"><summary>Política de privacidade</summary>${POLICY}</details>
+      ${CLOUD.del ? `<form id="acct-del-form" class="acct-warn stack" style="gap:8px"><b>Apagar a conta e todos os dados?</b><span class="muted" style="font-size:13px">Isso não pode ser desfeito. Digite sua senha para confirmar.</span>
+        <input type="password" id="acct-del-pw" autocomplete="current-password" placeholder="Sua senha" required>
+        <div class="row"><button type="button" class="btn small" id="acct-del-cancel">Cancelar</button><button class="btn small danger" type="submit" ${CLOUD.busy ? "disabled" : ""}>Apagar tudo</button></div></form>`
+      : `<button class="acct-link danger-txt" id="acct-del">Apagar minha conta e meus dados</button>`}`;
+  }
+  const criar = CLOUD.view === "criar";
+  return `<div class="eyebrow">Conta grátis</div><h2>${criar ? "Crie sua conta" : "Entrar"}</h2>
+    <p class="muted" style="margin:0">${criar ? "Seus dados ficam salvos na nuvem: troque de celular sem perder nada." : "Use o e-mail e a senha da sua conta Trinca Builder."}</p>
+    <div class="seg" role="group" aria-label="Entrar ou criar conta"><button type="button" data-acct-view="criar" aria-pressed="${criar}">Criar conta</button><button type="button" data-acct-view="entrar" aria-pressed="${!criar}">Entrar</button></div>
+    <form id="acct-form" class="stack" style="gap:10px">
+      <label class="f" for="acct-email">E-mail<input type="email" id="acct-email" autocomplete="email" inputmode="email" required></label>
+      <label class="f" for="acct-pw">Senha<input type="password" id="acct-pw" autocomplete="${criar ? "new-password" : "current-password"}" minlength="6" required placeholder="${criar ? "pelo menos 6 caracteres" : ""}"></label>
+      ${criar ? `<label class="acct-toggle" for="acct-consent"><input type="checkbox" id="acct-consent" required>
+        <span><small style="font-size:13px;color:var(--fg)">Li e aceito a política de privacidade e autorizo o uso dos meus dados de saúde (peso, medidas, gestação) para o funcionamento do app.</small></span></label>
+        <details class="acct-pol"><summary>Ler a política de privacidade</summary>${POLICY}</details>` : ""}
+      ${err}${msg}
+      <button class="btn primary" type="submit" ${CLOUD.busy ? "disabled" : ""}>${CLOUD.busy ? "Aguarde…" : criar ? "Criar conta" : "Entrar"}</button>
+      ${criar ? "" : `<button type="button" class="acct-link" id="acct-forgot">Esqueci minha senha</button>`}
+    </form>
+    <p class="note" style="margin:0">Sem conta, o app continua funcionando e os dados ficam só neste aparelho.</p>`;
+}
+function renderAcct(){
+  const btn = $("#acct-btn");
+  if (btn) { btn.hidden = !CLOUD.ready; btn.classList.toggle("on", !!CLOUD.user); btn.classList.toggle("bad", !!(CLOUD.user && CLOUD.err));
+    btn.innerHTML = CLOUD.user ? esc((CLOUD.user.email || "?")[0].toUpperCase()) : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>`;
+    btn.setAttribute("aria-label", CLOUD.user ? "Minha conta" : "Entrar ou criar conta"); }
+  const m = $("#acct"); if (!m) return;
+  m.hidden = !CLOUD.open;
+  if (CLOUD.open) { const keep = document.activeElement?.id; const vals = {}; m.querySelectorAll("input").forEach(i => vals[i.id] = i.type === "checkbox" ? i.checked : i.value);
+    $("#acct-body").innerHTML = acctBody();
+    m.querySelectorAll("input").forEach(i => { if (vals[i.id] !== undefined && i.id !== "acct-fotos") { if (i.type === "checkbox") i.checked = vals[i.id]; else i.value = vals[i.id]; } });
+    if (keep) document.getElementById(keep)?.focus(); }
+}
+function acctOpen(view){ if (view) CLOUD.view = view; CLOUD.open = true; CLOUD.err = CLOUD.user ? CLOUD.err : ""; CLOUD.msg = ""; renderAcct(); }
+function acctBanner(){
+  if (!CLOUD.ready || CLOUD.user || CLOUD.bannerOff) return "";
+  return `<section class="card acct-banner"><div class="grow"><b>Salve seus dados na nuvem</b><span>Crie uma conta grátis e não perca nada ao trocar de celular.</span></div>
+    <button class="btn primary small" id="acct-banner-go">Criar conta</button><button class="ph-x" style="position:static;background:var(--sunk)" id="acct-banner-x" aria-label="Fechar aviso">×</button></section>`;
+}
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.id === "acct-btn") return acctOpen();
+  if (t.id === "acct-banner-go") return acctOpen("criar");
+  if (t.id === "acct-banner-x") { CLOUD.bannerOff = true; try { localStorage.setItem("trinca-conta-banner", "1"); } catch {} return render(); }
+  if (!CLOUD.open) return;
+  if (t.id === "acct-close") { CLOUD.open = false; CLOUD.del = false; CLOUD.fotosOff = false; return renderAcct(); }
+  if (t.dataset.acctView) { CLOUD.view = t.dataset.acctView; CLOUD.err = ""; CLOUD.msg = ""; return renderAcct(); }
+  if (t.id === "acct-forgot") { const em = $("#acct-email").value.trim(); CLOUD.msg = ""; CLOUD.err = "";
+    try { await CLOUD.auth.sendPasswordResetEmail(em); CLOUD.msg = "Enviamos um link para redefinir a senha. Confira seu e-mail (e o spam)."; } catch (er) { CLOUD.err = cloudErr(er); }
+    return renderAcct(); }
+  if (t.id === "acct-logout") return cloudSignOut();
+  if (t.id === "acct-del") { CLOUD.del = true; CLOUD.err = ""; return renderAcct(); }
+  if (t.id === "acct-del-cancel") { CLOUD.del = false; return renderAcct(); }
+  if (t.id === "acct-use-cloud") { applyRemote(CLOUD.conflict); CLOUD.conflict = null; render(); renderAcct(); syncPhotos(); toast("Usando os dados da conta"); return; }
+  if (t.id === "acct-use-device") { CLOUD.conflict = null; S._v = Date.now(); try { await pushCloud(); toast("Dados deste aparelho salvos na conta"); } catch (er) { CLOUD.err = cloudErr(er); } render(); renderAcct(); syncPhotos(); return; }
+  if (t.id === "acct-fotos-cancel") { CLOUD.fotosOff = false; return renderAcct(); }
+  if (t.id === "acct-fotos-off") { CLOUD.busy = true; try { await photosCloudOff(); S.fotosNuvem = false; persist(); toast("Fotos removidas da nuvem"); } catch (er) { CLOUD.err = cloudErr(er); }
+    CLOUD.busy = false; CLOUD.fotosOff = false; return renderAcct(); }
+});
+document.addEventListener("change", e => {
+  if (e.target.id !== "acct-fotos") return;
+  if (e.target.checked) { S.fotosNuvem = true; persist(); syncPhotos(); toast("Fotos sendo guardadas na nuvem"); }
+  else { e.target.checked = true; CLOUD.fotosOff = true; renderAcct(); }
+});
+document.addEventListener("submit", async e => {
+  const f = e.target;
+  if (f.id === "acct-form") {
+    e.preventDefault(); if (CLOUD.busy) return;
+    const em = $("#acct-email").value.trim(), pw = $("#acct-pw").value;
+    CLOUD.busy = true; CLOUD.err = ""; CLOUD.msg = ""; renderAcct();
+    try {
+      if (CLOUD.view === "criar") {
+        if (!$("#acct-consent").checked) throw { code: "consent" };
+        const cr = await CLOUD.auth.createUserWithEmailAndPassword(em, pw);
+        await CLOUD.db.collection("users").doc(cr.user.uid).set({ consentAt: CLOUD.fb.firestore.FieldValue.serverTimestamp(), consentVersion: 1 }, { merge: true }).catch(() => {});
+        toast("Conta criada. Seus dados estão na nuvem.");
+      } else { await CLOUD.auth.signInWithEmailAndPassword(em, pw); toast("Bem-vindo de volta!"); }
+      CLOUD.open = !!CLOUD.conflict;
+    } catch (er) { CLOUD.err = er?.code === "consent" ? "Para criar a conta, aceite a política de privacidade." : cloudErr(er); }
+    CLOUD.busy = false; renderAcct();
+  }
+  if (f.id === "acct-del-form") {
+    e.preventDefault(); CLOUD.busy = true; CLOUD.err = ""; renderAcct();
+    try { await cloudDelete($("#acct-del-pw").value); } catch (er) { CLOUD.err = cloudErr(er); }
+    CLOUD.busy = false; renderAcct();
+  }
+});
 
 /* ---------- início ---------- */
 const h = location.hash.slice(1); if (["hoje","treino","dieta","corpo","progresso"].includes(h)) tab = h;
