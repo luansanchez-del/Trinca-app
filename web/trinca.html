@@ -193,6 +193,33 @@ input[type=range]{width:100%;accent-color:var(--dieta)}
 .objs button span{font-size:12px;color:var(--muted);line-height:1.3}
 .objs button[aria-pressed=true]{border-color:var(--fg);background:var(--sunk);box-shadow:inset 0 0 0 1px var(--fg)}
 .body-svg rect.now{fill:none}
+/* Fotos */
+.cmp{position:relative;aspect-ratio:3/4;max-height:520px;width:100%;border-radius:14px;overflow:hidden;background:var(--sunk);margin-inline:auto}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.cmp img.after{clip-path:inset(0 0 0 var(--cut))}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--cut);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.cmp-line::after{content:"";position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.cmp.one .cmp-line{display:none}
+.cmp-tag{position:absolute;bottom:10px;font-size:11.5px;font-weight:600;color:#fff;background:rgba(17,24,33,.72);padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.cmp-tag.l{left:10px} .cmp-tag.r{right:10px}
+#ph-cut{margin-top:-4px}
+.cmp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.cmp-stats div{background:var(--sunk);border-radius:12px;padding:10px;text-align:center}
+.cmp-stats b{display:block;font-family:var(--f-display);font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.cmp-stats span{font-size:12px;color:var(--muted)}
+.ph-empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:26px 12px;border:1.5px dashed var(--line);border-radius:14px}
+.ph-empty svg{width:52px;height:52px;fill:none;stroke:var(--muted);stroke-width:2.5;stroke-linejoin:round}
+.ph-empty span{font-size:13px;color:var(--muted)}
+.ph-add{background:var(--sunk);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.ph-pick{cursor:pointer;text-align:center}
+.ph-pick.is-busy{opacity:.6;pointer-events:none}
+.ph-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ph-grid figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:var(--sunk);aspect-ratio:3/4}
+.ph-grid figure.sel{outline:3px solid var(--gold);outline-offset:-3px}
+.ph-grid img{width:100%;height:100%;object-fit:cover;cursor:pointer;display:block}
+.ph-grid figcaption{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:600;color:#fff;background:rgba(17,24,33,.7);padding:2px 7px;border-radius:999px}
+.ph-x{position:absolute;top:5px;right:5px;border:0;width:26px;height:26px;border-radius:50%;background:rgba(17,24,33,.7);color:#fff;font-size:16px;line-height:1;padding:0}
+.ph-x.confirm{width:auto;padding:0 9px;border-radius:999px;background:var(--treino);font-size:12px;font-weight:600}
 /* Música */
 .spot-box{background:var(--sunk);border-radius:14px;padding:12px;margin:6px 0 12px}
 .pl{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
@@ -371,6 +398,7 @@ function badges(){
   const c = counts(), b = bestStreak(), p = totalPts();
   return [
     ["1º", "Primeiro treino", "Conclua 1 treino", c.treinos >= 1],
+    ["Ft", "Primeira foto", "Registre uma foto de evolução", (typeof PH !== "undefined") && PH.list.length >= 1],
     ["T", "Primeira trinca", "Feche os 3 lados num dia", c.trincas >= 1],
     ["3", "Três seguidas", "3 dias de trinca seguidos", b >= 3],
     ["7", "Semana cheia", "7 dias de trinca seguidos", b >= 7],
@@ -426,6 +454,7 @@ function setNote(msg){
 async function boot(){
   try { const raw = localStorage.getItem("trinca"); if (raw) S = merge(JSON.parse(raw)); } catch {}
   render();
+  phLoad();
   setNote("Carregando seus dados…");
   const claude = window.claude;
   if (!claude?.use) { spot.state = "unavailable"; setNote(); return; }
@@ -520,6 +549,7 @@ function vHoje(){
       <div class="task"><span class="dot" style="background:var(--dieta)"></span><div class="grow">Proteína: ${fmt(M.prot)} g</div><span class="chip ${s.dietaProt ? "ok" : ""}">${s.dietaProt ? "+20" : `${fmt(t.prot)} g`}</span></div>
       <div class="task"><span class="dot" style="background:var(--agua)"></span><div class="grow">Água: ${(M.agua/1000).toFixed(1)} L</div>
         ${s.agua ? `<span class="chip ok">+20</span>` : `<button class="btn small" data-water="250">+250 ml</button>`}</div>
+      ${phDue() ? `<div class="task"><span class="dot" style="background:var(--fg)"></span><div class="grow">${phDue() === "primeira" ? "Tirar a primeira foto de evolução" : "Hora de uma foto nova de evolução"}</div><button class="btn small" data-go="corpo" data-anchor="fotos">Abrir</button></div>` : ""}
       <div class="task"><span class="dot" style="background:var(--gold)"></span><div class="grow">Fechar a trinca <span class="muted">(os 3 lados)</span></div><span class="chip ${s.trinca ? "ok" : ""}">${s.trinca ? "+25" : "bônus 25"}</span></div>
     </section>
   </div>`;
@@ -992,6 +1022,8 @@ function vCorpo(){
       <div id="proj-box">${projBox()}</div>
     </section>
 
+    ${fotosCard(false)}
+
     <section class="card">
       <div class="row between" style="margin-bottom:8px"><h3>Histórico</h3><span class="note">${S.medidas.length} registros</span></div>
       ${spark()}
@@ -1165,6 +1197,8 @@ function vGestacao(){
       ${genConfirm ? `<p class="note" style="margin:8px 0 0">Isso substitui os treinos A, B e C e a semana atuais.</p>` : ""}
     </section>
 
+    ${fotosCard(true)}
+
     <section class="card" style="border-color:color-mix(in srgb,var(--treino) 45%,var(--line))">
       <h3 style="color:var(--treino)">Pare e procure atendimento se tiver</h3>
       <ul style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14.5px">${ALERTA.map(a => `<li>${a}</li>`).join("")}</ul>
@@ -1267,9 +1301,9 @@ function after(prev){
 function water(ml){ const p = before(); const d = day(); d.agua = Math.max(0, (d.agua || 0) + ml); persist(); render(); after(p); }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("button, input.chk"); if (!t) return;
+  const t = e.target.closest("button, input.chk, img[data-ph-pick]"); if (!t) return;
   if (t.dataset.tab) return go(t.dataset.tab);
-  if (t.dataset.go) return go(t.dataset.go);
+  if (t.dataset.go) { go(t.dataset.go); if (t.dataset.anchor) setTimeout(() => document.getElementById(t.dataset.anchor)?.scrollIntoView({ behavior: "smooth", block: "start" }), 50); return; }
   if (t.dataset.water) return water(+t.dataset.water);
   if (t.dataset.cup !== undefined) { const p = before(); const d = day(); const i = +t.dataset.cup; d.agua = (i + 1) * 250 === d.agua ? i * 250 : (i + 1) * 250; persist(); render(); after(p); return; }
   if (t.dataset.split) { splitView = t.dataset.split; return render(); }
@@ -1281,6 +1315,10 @@ document.addEventListener("click", e => {
   if (t.dataset.quick !== undefined) { const q = QUICK[+t.dataset.quick]; const p = before(); day().refeicoes.push({ id: uid(), nome: q[0], kcal: q[1], prot: q[2] }); persist(); render(); after(p); return; }
   if (t.dataset.delMeal) { const d = day(); d.refeicoes = d.refeicoes.filter(m => m.id !== t.dataset.delMeal); persist(); render(); return; }
   if (t.id === "coach-btn") return askCoach();
+  if (t.dataset.phPose) { PH.pose = t.dataset.phPose; PH.addPose = t.dataset.phPose; PH.a = PH.b = null; PH.del = null; return render(); }
+  if (t.dataset.phPick) { PH.b = t.dataset.phPick; return render(); }
+  if (t.dataset.phAsk) { PH.del = t.dataset.phAsk; return render(); }
+  if (t.dataset.phDel) return phDelete(t.dataset.phDel);
   if (t.id === "bk-copy") { const txt = JSON.stringify(S);
     const fallback = () => { const ta = $("#bk-text"); ta.value = txt; ta.select(); toast("Selecionado: copie com o menu do teclado"); };
     try { navigator.clipboard.writeText(txt).then(() => toast("Backup copiado"), fallback); } catch { fallback(); } return; }
@@ -1318,6 +1356,11 @@ document.addEventListener("change", e => {
   if (t.dataset.carga) { const v = t.value === "" ? undefined : +t.value; if (v === undefined) delete S.cargas[t.dataset.carga]; else S.cargas[t.dataset.carga] = v; persist(); }
   if (t.dataset.dow) { S.semana[+t.dataset.dow] = t.value; persist(); render(); }
   if (t.id === "spot-dest") { spot.dest = t.value; return; }
+  if (t.id === "ph-file") { const f = t.files?.[0]; t.value = ""; if (f) phAdd(f); return; }
+  if (t.id === "ph-addpose") { PH.addPose = t.value; return; }
+  if (t.id === "ph-date") { PH.addDate = t.value; return; }
+  if (t.id === "ph-a") { PH.a = t.value; return render(); }
+  if (t.id === "ph-b") { PH.b = t.value; return render(); }
   if (t.dataset.pl !== undefined) { const v = t.value.trim();
     if (v && !isSpotify(v)) { toast("Use um link que comece com https://open.spotify.com/"); return; }
     S.playlists[t.dataset.pl] = v.split("?")[0]; persist(); render(); return; }
@@ -1361,6 +1404,7 @@ document.addEventListener("submit", e => {
     persist(); render(); toast("Metas salvas"); }
 });
 document.addEventListener("input", e => {
+  if (e.target.id === "ph-cut") { PH.cut = +e.target.value; e.target.closest("section")?.querySelector(".cmp")?.style.setProperty("--cut", PH.cut + "%"); return; }
   if (e.target.id === "proj-week") { projWeek = +e.target.value; const box = $("#proj-box"); const had = document.activeElement === e.target;
     box.innerHTML = projBox(); if (had) $("#proj-week").focus(); }
 });
@@ -1540,6 +1584,143 @@ async function askCoach(){
     if (e?.code === "not_granted") { coachReady = false; sampleFn = null; }
     else coachText = e?.code === "rate_limited" ? "Muitos pedidos seguidos. Tente de novo em um minuto." : "Não consegui falar com o coach agora.";
   } finally { coachBusy = false; render(); }
+}
+
+/* ---------- fotos de evolução (guardadas só no aparelho, IndexedDB) ---------- */
+const POSES = { frente: "Frente", lado: "Lado", costas: "Costas" };
+const PH = { ok: null, list: [], urls: {}, pose: "frente", addPose: "frente", a: null, b: null, cut: 50, del: null, busy: false };
+function phDb(){
+  return new Promise((res, rej) => {
+    let r; try { r = indexedDB.open("trinca-fotos", 1); } catch (e) { rej(e); return; }
+    r.onupgradeneeded = () => r.result.createObjectStore("fotos", { keyPath: "id" });
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+async function phTx(mode, fn){
+  const db = await phDb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction("fotos", mode), req = fn(tx.objectStore("fotos"));
+    tx.oncomplete = () => res(req?.result); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+  });
+}
+async function phLoad(){
+  try {
+    const all = await phTx("readonly", st => st.getAll());
+    for (const u of Object.values(PH.urls)) URL.revokeObjectURL(u);
+    PH.urls = {};
+    PH.list = (all || []).map(({ blob, ...m }) => { PH.urls[m.id] = URL.createObjectURL(blob); return m; })
+      .sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : x.ts - y.ts);
+    PH.ok = true;
+  } catch { PH.ok = false; }
+  if (tab === "corpo" || tab === "hoje" || tab === "progresso") render();
+}
+async function phCompress(file){
+  let src;
+  try { src = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch { src = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(file); }); }
+  const w0 = src.width, h0 = src.height, k = Math.min(1, 1080 / Math.max(w0, h0));
+  const c = document.createElement("canvas"); c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+  c.getContext("2d").drawImage(src, 0, 0, c.width, c.height);
+  return await new Promise(res => c.toBlob(res, "image/jpeg", 0.82));
+}
+async function phAdd(file){
+  if (!file || PH.busy) return;
+  if (!/^image\//.test(file.type)) { toast("Escolha um arquivo de imagem"); return; }
+  const dIn = $("#ph-date")?.value; const d = /^\d{4}-\d{2}-\d{2}$/.test(dIn || "") && dIn <= TODAY() ? dIn : TODAY();
+  PH.addDate = d; PH.busy = true; render();
+  try {
+    const blob = await phCompress(file);
+    const id = uid() + Date.now().toString(36);
+    await phTx("readwrite", st => st.put({ id, d, pose: PH.addPose, ts: Date.now(), blob }));
+    PH.pose = PH.addPose; PH.b = id; PH.a = null; PH.addDate = null;
+    await phLoad(); toast("Foto salva neste aparelho");
+  } catch { toast("Não consegui salvar a foto. Tente outra imagem."); }
+  finally { PH.busy = false; render(); }
+}
+async function phDelete(id){
+  try { await phTx("readwrite", st => st.delete(id)); } catch {}
+  if (PH.a === id) PH.a = null; if (PH.b === id) PH.b = null; PH.del = null;
+  await phLoad(); toast("Foto apagada");
+}
+const valOn = (arr, d, key) => { let v = null; for (const x of arr) { if (x.d <= d && x[key] != null) v = x[key]; } return v; };
+function phDiffs(a, b){
+  const out = [];
+  const days = Math.round((fromKey(b.d) - fromKey(a.d)) / 864e5);
+  out.push([days === 0 ? "mesmo dia" : `${days} dias`, ""]);
+  const ka = valOn(S.pesos, a.d, "kg"), kb = valOn(S.pesos, b.d, "kg");
+  if (ka != null && kb != null && (ka !== kb || a.d !== b.d)) out.push([`${sgn(kb - ka)} kg`, "peso"]);
+  const ca = valOn(S.medidas, a.d, "cintura"), cb = valOn(S.medidas, b.d, "cintura");
+  if (ca != null && cb != null && ca !== cb) out.push([`${sgn(cb - ca)} cm`, "cintura"]);
+  const fa = valOn(S.medidas, a.d, "bf"), fb = valOn(S.medidas, b.d, "bf");
+  if (fa != null && fb != null && fa !== fb) out.push([`${sgn(fb - fa)} pts`, "% gordura"]);
+  return out;
+}
+function phDue(){
+  if (!PH.ok) return null;
+  if (!PH.list.length) return "primeira";
+  const last = PH.list[PH.list.length - 1].d;
+  return (fromKey(TODAY()) - fromKey(last)) / 864e5 >= 14 ? "nova" : null;
+}
+function fotosCard(gest){
+  const title = gest ? "Fotos da barriga" : "Fotos de evolução";
+  if (PH.ok === false) return `<section class="card"><h3>${title}</h3><p class="note" style="margin:6px 0 0">Este navegador não permite guardar fotos. No app Android ou em outro navegador funciona.</p></section>`;
+  if (PH.ok === null) return `<section class="card"><h3>${title}</h3><p class="note" style="margin:6px 0 0">Carregando fotos…</p></section>`;
+  const poses = gest ? { lado: "Lado", frente: "Frente" } : POSES;
+  if (!poses[PH.pose]) PH.pose = Object.keys(poses)[0];
+  if (!poses[PH.addPose]) PH.addPose = Object.keys(poses)[0];
+  const list = PH.list.filter(p => p.pose === PH.pose);
+  const byId = Object.fromEntries(PH.list.map(p => [p.id, p]));
+  let A = byId[PH.a], B = byId[PH.b];
+  if (!A || A.pose !== PH.pose) A = list[0]; if (!B || B.pose !== PH.pose) B = list[list.length - 1];
+  if (A && B && A.id === B.id && list.length > 1) A = list[0].id === B.id ? list[1] : list[0];
+  const fmtD = d => fromKey(d).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "2-digit" }).replace(/\./g, "");
+  const gw = d => { if (!gest || !S.gest.dum) return ""; const w = Math.floor((fromKey(d) - fromKey(S.gest.dum)) / 6048e5); return w >= 0 && w <= 42 ? ` · ${w} sem` : ""; };
+  const opt = sel => list.map(p => `<option value="${p.id}" ${sel && sel.id === p.id ? "selected" : ""}>${fmtD(p.d)}${gw(p.d)}</option>`).join("");
+  const due = phDue();
+  return `<section class="card stack" id="fotos" style="gap:14px">
+    <div class="row between"><div><div class="eyebrow">${gest ? "Gestação" : "Antes e depois"}</div><h2>${title}</h2></div>
+      <span class="chip">${PH.list.length} foto${PH.list.length === 1 ? "" : "s"}</span></div>
+
+    <div class="seg" role="group" aria-label="Pose">${Object.entries(poses).map(([k, n]) => `<button type="button" data-ph-pose="${k}" aria-pressed="${PH.pose === k}">${n} <span class="muted">(${PH.list.filter(p => p.pose === k).length})</span></button>`).join("")}</div>
+
+    ${A && B && A.id !== B.id ? `
+      <div class="cmp" style="--cut:${PH.cut}%">
+        <img src="${PH.urls[A.id]}" alt="Antes, ${fmtD(A.d)}">
+        <img class="after" src="${PH.urls[B.id]}" alt="Depois, ${fmtD(B.d)}">
+        <span class="cmp-line" aria-hidden="true"></span>
+        <span class="cmp-tag l">Antes · ${fmtD(A.d)}${gw(A.d)}</span><span class="cmp-tag r">Depois · ${fmtD(B.d)}${gw(B.d)}</span>
+      </div>
+      <input type="range" id="ph-cut" min="0" max="100" value="${PH.cut}" aria-label="Arraste para comparar antes e depois">
+      <div class="cmp-stats">${phDiffs(A, B).map(([v, l]) => `<div><b>${esc(v)}</b>${l ? `<span>${esc(l)}</span>` : ""}</div>`).join("")}</div>
+      <div class="grid2">
+        <label class="f" for="ph-a">Antes<select id="ph-a">${opt(A)}</select></label>
+        <label class="f" for="ph-b">Depois<select id="ph-b">${opt(B)}</select></label>
+      </div>`
+    : list.length === 1 ? `<div class="cmp one"><img src="${PH.urls[list[0].id]}" alt="Foto de ${fmtD(list[0].d)}"><span class="cmp-tag l">${fmtD(list[0].d)}${gw(list[0].d)}</span></div>
+      <p class="note" style="margin:0">Tire a próxima foto nesta pose daqui a 2 a 4 semanas para ver o antes e depois.</p>`
+    : `<div class="ph-empty"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="38" rx="8"/><circle cx="32" cy="33" r="10"/><path d="M22 14l4-6h12l4 6"/></svg>
+      <b>${gest ? "Registre a barriga mês a mês" : "Seu antes e depois começa aqui"}</b><span>Adicione a primeira foto ${poses[PH.pose].toLowerCase() === "frente" ? "de frente" : "de " + poses[PH.pose].toLowerCase()}.</span></div>`}
+
+    <div class="ph-add">
+      <div class="row between"><b>Nova foto</b>${due === "nova" ? `<span class="chip t">já faz 2 semanas</span>` : ""}</div>
+      <div class="grid2">
+        <label class="f" for="ph-date">Data<input type="date" id="ph-date" value="${PH.addDate || TODAY()}" max="${TODAY()}" style="background:var(--surface);border:0;border-radius:9px;padding:8px 10px;min-width:0"></label>
+        <label class="f" for="ph-addpose">Pose<select id="ph-addpose" style="background:var(--surface)">${Object.entries(poses).map(([k, n]) => `<option value="${k}" ${PH.addPose === k ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+      </div>
+      <label class="btn primary ph-pick ${PH.busy ? "is-busy" : ""}" for="ph-file">${PH.busy ? "Salvando…" : "Tirar ou escolher foto"}</label>
+      <input type="file" id="ph-file" accept="image/*" hidden>
+      <p class="note" style="margin:0">Para comparar bem: mesmo lugar, mesma luz, de manhã, roupa parecida e o celular na mesma altura.</p>
+    </div>
+
+    ${list.length ? `<div><div class="eyebrow" style="margin-bottom:8px">Linha do tempo · ${poses[PH.pose]}</div>
+      <div class="ph-grid">${list.slice().reverse().map(p => `<figure class="${(A && A.id === p.id) || (B && B.id === p.id) ? "sel" : ""}">
+        <img src="${PH.urls[p.id]}" alt="Foto de ${fmtD(p.d)}" data-ph-pick="${p.id}">
+        <figcaption>${fmtD(p.d)}${gw(p.d)}</figcaption>
+        ${PH.del === p.id ? `<button class="ph-x confirm" data-ph-del="${p.id}">Apagar?</button>` : `<button class="ph-x" data-ph-ask="${p.id}" aria-label="Apagar foto de ${fmtD(p.d)}">×</button>`}
+      </figure>`).join("")}</div>
+      <p class="note" style="margin:8px 0 0">Toque numa foto para usar como "depois". As fotos ficam só neste aparelho: não vão para a nuvem nem para o backup.</p></div>`
+    : `<p class="note" style="margin:0">As fotos ficam só neste aparelho: não vão para a nuvem nem para o backup.</p>`}
+  </section>`;
 }
 
 /* ---------- início ---------- */
