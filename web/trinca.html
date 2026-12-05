@@ -216,6 +216,7 @@ input[type=range]{width:100%;accent-color:var(--dieta)}
 .acct-btn.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .acct-btn.on::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:var(--dieta);border:2px solid var(--bg)}
 .acct-btn.bad::after{background:var(--gold)}
+#acct[hidden],#play[hidden]{display:none!important}
 #acct{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px)}
 .acct-sheet{position:relative;width:100%;max-width:560px;max-height:92%;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:22px max(18px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
 .acct-x{position:absolute;top:14px;right:14px}
@@ -238,6 +239,32 @@ input[type=range]{width:100%;accent-color:var(--dieta)}
 .acct-banner{display:flex;align-items:center;gap:10px;padding:14px;border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .acct-banner b{display:block;font-family:var(--f-display);text-transform:uppercase;font-size:17px}
 .acct-banner span{font-size:13px;color:var(--muted)}
+/* Cardápio */
+.cd input[type=search]{background:var(--sunk);border:1px solid transparent;border-radius:12px;padding:11px 12px;width:100%;font:inherit;color:inherit}
+.cd input[type=search]:focus{border-color:var(--accent);outline:none}
+.cd-target{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
+.cd-target div{background:var(--sunk);border-radius:12px;padding:10px;min-width:0}
+.cd-target b{display:block;font-family:var(--f-display);font-size:20px;font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+.cd-target div:last-child b{font-size:15px;text-transform:capitalize}
+.cd-target span{font-size:11.5px;color:var(--muted)}
+.cd-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.cd-chips button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 12px;font-family:var(--f-display);font-weight:700;letter-spacing:.03em;font-size:14px;text-transform:uppercase}
+.cd-chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.cd-chips.small button{font-size:12.5px;padding:5px 10px;text-transform:none;font-family:var(--f-body);font-weight:600}
+.cd-chips.small button[aria-pressed=true]{background:color-mix(in srgb,var(--dieta) 20%,var(--surface));border-color:var(--dieta);color:var(--fg)}
+.cd-meal{background:var(--sunk);border-radius:14px;padding:12px}
+.cd-meal.done{outline:1px solid color-mix(in srgb,var(--dieta) 55%,transparent)}
+.cd-mn{font-family:var(--f-display);text-transform:uppercase;font-size:17px;letter-spacing:.02em}
+.cd-it{display:grid;grid-template-columns:minmax(0,1fr) auto 30px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.cd-it:first-of-type{margin-top:6px}
+.cd-it span{font-size:14.5px} .cd-it small{display:block;font-size:12.5px;color:var(--muted)}
+.cd-swap{border:0;background:var(--surface);color:var(--accent);width:30px;height:30px;border-radius:50%;font-size:16px;padding:0}
+.cd-sum{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:10px}
+.cd-sum span{font-size:12.5px;color:var(--muted)} .cd-sum small{font-size:12.5px;color:var(--gold)}
+.cd-hit{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--fg)}
+.cd-hit b{font-family:var(--f-display);text-transform:uppercase;font-size:16px} .cd-hit span{font-size:13px;color:var(--muted)}
+.cd-food{display:flex;align-items:center;gap:8px;background:var(--sunk);border-radius:12px;padding:9px 12px}
+.cd-food b{display:block;font-size:14.5px;font-weight:600} .cd-food span{font-size:12.5px;color:var(--muted)}
 /* Música */
 .spot-box{background:var(--sunk);border-radius:14px;padding:12px;margin:6px 0 12px}
 .pl{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
@@ -578,7 +605,8 @@ function merge(data){
     perfil: { ...base.perfil, ...(data.perfil || {}) },
     medidas: Array.isArray(data.medidas) ? data.medidas : [],
     playlists: { ...base.playlists, ...(data.playlists || {}) },
-    gest: { ...base.gest, ...(data.gest || {}) } };
+    gest: { ...base.gest, ...(data.gest || {}) },
+    dieta: data.dieta && typeof data.dieta === "object" ? data.dieta : {} };
 }
 function setNote(msg){
   $("#save-note").textContent = msg || (typeof CLOUD !== "undefined" && CLOUD.user ? "Seus dados ficam salvos na sua conta e neste aparelho." : IS_APP ? "Seus dados ficam salvos neste celular. Use o Backup na aba Progresso para levar para outro aparelho." : mode === "db"
@@ -767,12 +795,204 @@ function musicCard(){
   </section>`;
 }
 
+/* ---------- cardápios personalizados (peso + objetivo) ---------- */
+/* Alimentos: valores por 100 g, aproximados da Tabela TACO. u = unidade [nome, g]; m = medida caseira [nome, g] */
+const FOODS = {
+  frango: { n: "Peito de frango grelhado", k: 159, p: 32, c: 0, f: 2.5, g: ["protMain"], carne: 1 },
+  patinho: { n: "Patinho moído refogado", k: 219, p: 35.9, c: 0, f: 7.3, g: ["protMain"], carne: 1 },
+  tilapia: { n: "Tilápia grelhada", k: 129, p: 26, c: 0, f: 2.7, g: ["protMain"], carne: 1 },
+  lombo: { n: "Lombo de porco assado", k: 210, p: 35.7, c: 0, f: 6.4, g: ["protMain"], carne: 1 },
+  atum: { n: "Atum em água (escorrido)", k: 116, p: 25.5, c: 0, f: 1, g: ["protMain"], carne: 1 },
+  tofu: { n: "Tofu grelhado", k: 76, p: 8, c: 1.9, f: 4.8, g: ["protMain", "protCafe"] },
+  ovo: { n: "Ovo cozido ou mexido", k: 146, p: 13.3, c: 0.6, f: 9.5, g: ["protCafe"], u: ["ovo", 50], ovo: 1 },
+  cottage: { n: "Queijo cottage", k: 98, p: 11, c: 3.4, f: 4.3, g: ["protCafe"], lac: 1, m: ["colher de sopa", 30] },
+  queijo: { n: "Queijo minas frescal", k: 264, p: 17.4, c: 3.2, f: 20.2, g: ["protCafe"], lac: 1, u: ["fatia", 30] },
+  whey: { n: "Whey protein", k: 400, p: 80, c: 8, f: 6, g: ["suplem"], lac: 1, m: ["scoop", 30] },
+  ervilha: { n: "Proteína de ervilha em pó", k: 380, p: 75, c: 8, f: 6, g: ["suplem"], m: ["scoop", 30] },
+  arroz: { n: "Arroz branco", k: 128, p: 2.5, c: 28.1, f: 0.2, g: ["carbMain"], m: ["colher de sopa", 25] },
+  arroz_int: { n: "Arroz integral", k: 124, p: 2.6, c: 25.8, f: 1, g: ["carbMain"], m: ["colher de sopa", 25] },
+  batata_doce: { n: "Batata-doce cozida", k: 77, p: 0.6, c: 18.4, f: 0.1, g: ["carbMain"] },
+  batata: { n: "Batata inglesa cozida", k: 52, p: 1.2, c: 11.9, f: 0, g: ["carbMain"] },
+  mandioca: { n: "Mandioca cozida", k: 125, p: 0.6, c: 30.1, f: 0.3, g: ["carbMain"] },
+  macarrao: { n: "Macarrão integral", k: 124, p: 5, c: 26, f: 1, g: ["carbMain"], glu: 1, m: ["pegador", 50] },
+  cuscuz: { n: "Cuscuz de milho", k: 113, p: 2.2, c: 25.3, f: 0.7, g: ["carbCafe", "carbMain"] },
+  pao: { n: "Pão francês", k: 300, p: 8, c: 58.6, f: 3.1, g: ["carbCafe"], glu: 1, u: ["pão", 50] },
+  pao_int: { n: "Pão integral", k: 253, p: 9.4, c: 49.9, f: 3.7, g: ["carbCafe"], glu: 1, u: ["fatia", 25] },
+  tapioca: { n: "Tapioca (goma)", k: 240, p: 0, c: 60, f: 0, g: ["carbCafe"], m: ["colher de sopa", 20] },
+  aveia: { n: "Aveia em flocos", k: 394, p: 13.9, c: 66.6, f: 8.5, g: ["carbCafe"], glu: 1, m: ["colher de sopa", 10] },
+  feijao: { n: "Feijão", k: 76, p: 4.8, c: 13.6, f: 0.5, g: ["leg"], m: ["concha", 86] },
+  lentilha: { n: "Lentilha cozida", k: 93, p: 6.3, c: 16.3, f: 0.5, g: ["leg"], m: ["concha", 90] },
+  grao: { n: "Grão-de-bico cozido", k: 164, p: 8.9, c: 27.4, f: 2.6, g: ["leg"], m: ["colher de sopa", 22] },
+  banana: { n: "Banana", k: 98, p: 1.3, c: 26, f: 0.1, g: ["fruta"], u: ["banana", 70] },
+  maca: { n: "Maçã", k: 56, p: 0.3, c: 15.2, f: 0, g: ["fruta"], u: ["maçã", 130] },
+  mamao: { n: "Mamão papaia", k: 40, p: 0.5, c: 10.4, f: 0.1, g: ["fruta"] },
+  morango: { n: "Morango", k: 30, p: 0.9, c: 6.8, f: 0.3, g: ["fruta"] },
+  laranja: { n: "Laranja", k: 47, p: 0.9, c: 11.7, f: 0.1, g: ["fruta"], u: ["laranja", 180] },
+  azeite: { n: "Azeite de oliva", k: 884, p: 0, c: 0, f: 100, g: ["gord"], m: ["colher de sopa", 8] },
+  abacate: { n: "Abacate", k: 96, p: 1.2, c: 6, f: 8.4, g: ["gord"], m: ["colher de sopa", 30] },
+  castanha: { n: "Castanha-do-pará", k: 643, p: 14.5, c: 15.1, f: 63.5, g: ["gord"], u: ["castanha", 4] },
+  amendoim: { n: "Pasta de amendoim", k: 600, p: 25, c: 20, f: 50, g: ["gord"], m: ["colher de sopa", 15] },
+  iogurte: { n: "Iogurte natural", k: 51, p: 4.1, c: 1.9, f: 3, g: ["lacteo"], lac: 1, u: ["pote", 170] },
+  leite: { n: "Leite desnatado", k: 35, p: 3.4, c: 4.9, f: 0.1, g: ["lacteo"], lac: 1, m: ["copo", 200] },
+  bebida_veg: { n: "Bebida vegetal sem açúcar", k: 20, p: 0.6, c: 0.5, f: 1.5, g: ["lacteo"], m: ["copo", 200] },
+  salada: { n: "Salada de folhas e tomate", k: 15, p: 1.2, c: 2.5, f: 0.2, g: ["veg"] },
+  legumes: { n: "Legumes cozidos", k: 30, p: 2, c: 5, f: 0.3, g: ["veg"] },
+};
+const X = (f, gr) => ({ f, r: "X", gr });
+const P = (f, min, max) => ({ f, r: "P", min, max });
+const C = (f, min, max) => ({ f, r: "C", min, max });
+const G = (f, min, max) => ({ f, r: "G", min, max });
+const DIETAS = [
+  { id: "equilibrada", nome: "Equilibrada brasileira", desc: "Arroz, feijão, carne e salada. Serve para todos os objetivos.", tags: "arroz feijão tradicional todos emagrecer massa manter",
+    meals: [
+      { n: "Café da manhã", h: "7h", s: .25, it: [P("ovo", 50, 150), C("pao", 50, 150), X("mamao", 150)] },
+      { n: "Lanche da manhã", h: "10h", it: [X("iogurte", 170), X("banana", 70)] },
+      { n: "Almoço", h: "12h30", s: .40, it: [P("frango", 80, 250), C("arroz", 60, 480), X("feijao", 86), X("salada", 80), X("azeite", 5)] },
+      { n: "Lanche da tarde", h: "16h", it: [X("maca", 130), X("castanha", 8)] },
+      { n: "Jantar", h: "19h30", s: .35, it: [P("tilapia", 80, 250), C("batata_doce", 80, 600), X("legumes", 100), X("azeite", 5)] } ] },
+  { id: "lowcarb", nome: "Low carb", desc: "Menos carboidrato, mais proteína, legumes e gorduras boas. Indicada para emagrecer.", tags: "low carb pouco carboidrato emagrecer cetogenica",
+    meals: [
+      { n: "Café da manhã", h: "7h", s: .25, it: [P("ovo", 100, 250), G("queijo", 30, 90), X("morango", 100)] },
+      { n: "Lanche da manhã", h: "10h", it: [X("castanha", 12)] },
+      { n: "Almoço", h: "12h30", s: .40, it: [P("frango", 100, 300), X("salada", 100), X("legumes", 120), X("feijao", 43), G("azeite", 5, 30)] },
+      { n: "Lanche da tarde", h: "16h", it: [X("iogurte", 170)] },
+      { n: "Jantar", h: "19h30", s: .35, it: [P("tilapia", 100, 300), X("legumes", 150), G("abacate", 30, 260)] } ] },
+  { id: "hipertrofia", nome: "Hipertrofia", desc: "Mais refeições, proteína alta e carboidrato no pré-treino. Para ganhar massa e recomposição.", tags: "hipertrofia massa músculo ganhar proteina recomposicao bulking",
+    meals: [
+      { n: "Café da manhã", h: "7h", s: .25, it: [P("ovo", 100, 250), C("aveia", 20, 130), X("banana", 70), X("leite", 200)] },
+      { n: "Lanche da manhã", h: "10h", it: [X("whey", 30), X("maca", 130)] },
+      { n: "Almoço", h: "12h30", s: .40, it: [P("patinho", 100, 280), C("arroz", 80, 500), X("feijao", 86), X("salada", 80), X("azeite", 8)] },
+      { n: "Pré-treino", h: "16h", it: [X("pao_int", 50), X("amendoim", 15)] },
+      { n: "Jantar", h: "19h30", s: .35, it: [P("frango", 100, 280), C("macarrao", 80, 500), X("legumes", 100), X("azeite", 5)] },
+      { n: "Ceia", h: "22h", it: [X("iogurte", 170), X("castanha", 8)] } ] },
+  { id: "vegetariana", nome: "Vegetariana", desc: "Ovos, laticínios, tofu e leguminosas no lugar da carne.", tags: "vegetariana sem carne ovolacto tofu",
+    meals: [
+      { n: "Café da manhã", h: "7h", s: .25, it: [P("ovo", 50, 200), C("tapioca", 30, 150), X("mamao", 150)] },
+      { n: "Lanche da manhã", h: "10h", it: [X("cottage", 90), X("banana", 70)] },
+      { n: "Almoço", h: "12h30", s: .40, it: [P("tofu", 100, 450), C("arroz_int", 60, 450), X("lentilha", 90), X("salada", 80), X("azeite", 8)] },
+      { n: "Lanche da tarde", h: "16h", it: [X("iogurte", 170), X("amendoim", 15)] },
+      { n: "Jantar", h: "19h30", s: .35, it: [P("ovo", 100, 250), C("batata_doce", 80, 600), X("grao", 66), X("legumes", 100), X("azeite", 5)] } ] },
+  { id: "mediterranea", nome: "Mediterrânea", desc: "Peixe, azeite, grãos integrais, frutas e castanhas. Boa para o coração.", tags: "mediterranea peixe azeite integral saudavel coracao",
+    meals: [
+      { n: "Café da manhã", h: "7h", s: .25, it: [P("cottage", 60, 240), C("aveia", 20, 80), X("morango", 100), X("castanha", 8)] },
+      { n: "Lanche da manhã", h: "10h", it: [X("maca", 130)] },
+      { n: "Almoço", h: "12h30", s: .40, it: [P("tilapia", 100, 280), C("arroz_int", 60, 450), X("grao", 66), X("salada", 100), X("azeite", 10)] },
+      { n: "Lanche da tarde", h: "16h", it: [X("laranja", 180), X("castanha", 8)] },
+      { n: "Jantar", h: "19h30", s: .35, it: [P("frango", 80, 250), C("macarrao", 60, 450), X("legumes", 150), X("azeite", 8)] } ] },
+  { id: "economica", nome: "Econômica", desc: "Ingredientes baratos e fáceis de achar: ovo, frango, arroz, feijão e cuscuz.", tags: "economica barata marmita simples",
+    meals: [
+      { n: "Café da manhã", h: "7h", s: .25, it: [P("ovo", 50, 200), C("cuscuz", 60, 380), X("banana", 70)] },
+      { n: "Lanche da manhã", h: "10h", it: [X("laranja", 180)] },
+      { n: "Almoço", h: "12h30", s: .40, it: [P("frango", 80, 250), C("arroz", 60, 480), X("feijao", 129), X("salada", 80), X("azeite", 5)] },
+      { n: "Lanche da tarde", h: "16h", it: [X("pao", 50), X("ovo", 50)] },
+      { n: "Jantar", h: "19h30", s: .35, it: [P("ovo", 100, 200), C("arroz", 60, 420), X("feijao", 86), X("legumes", 100)] } ] },
+  { id: "gestante", nome: "Gestante", desc: "Equilibrada, rica em ferro, cálcio e fibras, com alimentos seguros na gravidez.", tags: "gestante gravida gestacao pre-natal",
+    meals: [
+      { n: "Café da manhã", h: "7h", s: .25, it: [P("ovo", 50, 150), C("pao_int", 25, 100), X("mamao", 150), X("leite", 200)] },
+      { n: "Lanche da manhã", h: "10h", it: [X("iogurte", 170), X("laranja", 180)] },
+      { n: "Almoço", h: "12h30", s: .40, it: [P("patinho", 80, 220), C("arroz", 60, 300), X("feijao", 129), X("salada", 100), X("azeite", 8)] },
+      { n: "Lanche da tarde", h: "16h", it: [X("banana", 70), X("castanha", 8), X("queijo", 30)] },
+      { n: "Jantar", h: "19h30", s: .35, it: [P("frango", 80, 220), C("batata_doce", 80, 350), X("legumes", 120), X("azeite", 5)] } ] },
+];
+const RESTR = { lac: "Sem lactose", glu: "Sem glúten", veg: "Vegetariano" };
+function dietCfg(){
+  if (!S.dieta || typeof S.dieta !== "object") S.dieta = {};
+  S.dieta.trocas = S.dieta.trocas || {}; S.dieta.restr = S.dieta.restr || {};
+  if (!DIETAS.find(d => d.id === S.dieta.estilo)) S.dieta.estilo = S.gest.on ? "gestante" : objOf(S.perfil) === "massa" || objOf(S.perfil) === "recomp" ? "hipertrofia" : "equilibrada";
+  return S.dieta;
+}
+const okFood = (key, r) => { const x = FOODS[key]; return !(r.lac && x.lac) && !(r.glu && x.glu) && !(r.veg && x.carne); };
+const altsOf = key => Object.keys(FOODS).filter(k => FOODS[k].g.some(g => g === FOODS[key].g[0]));
+function dietTargets(){
+  if (S.gest.on) { const gi = gestInfo(); return { k: gi.kcal, p: gi.prot, why: `gestação, ${gi.tri}º trimestre` }; }
+  const pl = planOf(S.perfil);
+  return { k: pl.kcal, p: pl.prot, why: `${f1(S.perfil.peso)} kg · ${OBJ[objOf(S.perfil)].nome.toLowerCase()}` };
+}
+const roundG = (key, g) => { const x = FOODS[key]; if (x.u) return Math.max(1, Math.round(g / x.u[1])) * x.u[1]; return g >= 30 ? Math.round(g / 10) * 10 : Math.max(5, Math.round(g / 5) * 5); };
+const amt = (key, g) => { const x = FOODS[key];
+  if (x.u) { const n = Math.round(g / x.u[1]); return `${n} ${x.u[0]}${n > 1 && !/s$/.test(x.u[0]) ? (x.u[0].endsWith("ão") ? "" : "s") : ""}`.replace("pãos", "pães").replace(/^1 pão$/, "1 pão"); }
+  if (x.m) { const n = g / x.m[1]; const nn = n >= 2 ? Math.round(n) : Math.round(n * 2) / 2; return `${g} g · ${String(nn).replace(".", ",")} ${x.m[0]}${nn > 1 ? "s" : ""}`.replace("colher de sopas", "colheres de sopa").replace("pegadors", "pegadores"); }
+  return `${g} g`; };
+const mac = (key, g) => { const x = FOODS[key], q = g / 100; return { k: x.k * q, p: x.p * q, c: x.c * q, f: x.f * q }; };
+function buildDiet(){
+  const cfg = dietCfg(), D = DIETAS.find(d => d.id === cfg.estilo), T = dietTargets();
+  const tro = cfg.trocas[D.id] || {}, r = cfg.restr;
+  const fx = Math.min(1.35, Math.max(0.65, T.k / 2000));
+  const pick = (mi, ii, base) => { let k = tro[mi + "-" + ii] || base; if (!okFood(k, r)) k = altsOf(base).find(a => okFood(a, r)) || k; return k; };
+  // 1) itens fixos (X), mantendo as calorias do item original da receita
+  const meals = D.meals.map((m, mi) => ({ ...m, mi, items: m.it.map((it, ii) => ({ ...it, ii, key: pick(mi, ii, it.f), base: it.f })) }));
+  let fk = 0, fp = 0;
+  for (const m of meals) for (const it of m.items) if (it.r === "X") {
+    const kcalOrig = FOODS[it.base].k * it.gr / 100 * fx;
+    it.g = roundG(it.key, kcalOrig / FOODS[it.key].k * 100);
+    const v = mac(it.key, it.g); fk += v.k; fp += v.p;
+  }
+  // 2) refeições principais: proteína ajusta a proteína, carboidrato (ou gordura) completa as calorias
+  const mains = meals.filter(m => m.s), ss = mains.reduce((a, m) => a + m.s, 0);
+  const Kr = Math.max(0, T.k - fk), Pr = Math.max(0, T.p - fp);
+  for (const m of mains) {
+    const Km = Kr * m.s / ss, Pm = Pr * m.s / ss;
+    let used = 0;
+    for (const it of m.items.filter(i => i.r === "P")) {
+      const x = FOODS[it.key], scale = FOODS[it.base].p / Math.max(1, x.p);
+      let g = Pm / (x.p / 100); g = Math.min(it.max * Math.max(1, scale), Math.max(it.min, g));
+      it.g = roundG(it.key, g); used += mac(it.key, it.g).k;
+    }
+    for (const it of m.items.filter(i => i.r === "C" || i.r === "G")) {
+      const x = FOODS[it.key], scale = FOODS[it.base].k / Math.max(1, x.k);
+      let g = (Km - used) / (x.k / 100); g = Math.min(it.max * scale, Math.max(it.min * scale, g));
+      it.g = roundG(it.key, g); used += mac(it.key, it.g).k;
+    }
+  }
+  for (const m of meals) { m.tot = m.items.reduce((a, it) => { const v = mac(it.key, it.g); a.k += v.k; a.p += v.p; a.c += v.c; a.f += v.f; return a; }, { k: 0, p: 0, c: 0, f: 0 }); }
+  const tot = meals.reduce((a, m) => ({ k: a.k + m.tot.k, p: a.p + m.tot.p, c: a.c + m.tot.c, f: a.f + m.tot.f }), { k: 0, p: 0, c: 0, f: 0 });
+  return { D, T, meals, tot };
+}
+let cdQuery = "";
+function cdResults(){
+  const q = cdQuery.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  if (!q) return "";
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const ds = DIETAS.filter(d => norm(d.nome + " " + d.tags + " " + d.desc).includes(q));
+  const fs = Object.entries(FOODS).filter(([, x]) => norm(x.n).includes(q)).slice(0, 8);
+  if (!ds.length && !fs.length) return `<p class="note" style="margin:0">Nada encontrado para "${esc(cdQuery)}". Tente "frango", "low carb" ou "vegetariana".</p>`;
+  return `${ds.length ? `<div class="eyebrow">Dietas</div>${ds.map(d => `<button class="cd-hit" data-diet="${d.id}"><b>${esc(d.nome)}</b><span>${esc(d.desc)}</span></button>`).join("")}` : ""}
+    ${fs.length ? `<div class="eyebrow" style="margin-top:6px">Alimentos</div>${fs.map(([k, x]) => { const g = x.u ? x.u[1] : x.m ? x.m[1] : 100, v = mac(k, g);
+      return `<div class="cd-food"><div class="grow"><b>${esc(x.n)}</b><span>${esc(amt(k, g))} · ${fmt(v.k)} kcal · ${f1(v.p)} g prot</span></div><button class="btn small" data-addfood="${k}">+ Adicionar</button></div>`; }).join("")}` : ""}`;
+}
+function cardapioCard(){
+  const { D, T, meals, tot } = buildDiet(), cfg = dietCfg(), dd = peekDay(TODAY()), feitos = dd?.cardapio || [];
+  const diff = tot.k - T.k;
+  return `<section class="card stack cd" style="gap:14px">
+    <div><div class="eyebrow">Cardápio personalizado</div><h2>${esc(D.nome)}</h2>
+      <p class="muted" style="margin:4px 0 0">${esc(D.desc)}</p></div>
+    <div class="cd-target"><div><b>${fmt(T.k)}</b><span>kcal por dia</span></div><div><b>${fmt(T.p)} g</b><span>proteína</span></div><div><b>${esc(T.why)}</b><span>calculado para</span></div></div>
+    ${!S.perfil.ok && !S.gest.on ? `<div class="banner" style="font-size:13px">Calculado com dados de exemplo. <button class="acct-link" style="padding:0" data-go="corpo">Preencha seu peso e objetivo na aba Corpo</button> para personalizar.</div>` : ""}
+    <input type="search" id="cd-q" value="${esc(cdQuery)}" placeholder="Buscar dieta ou alimento (ex.: low carb, frango)" aria-label="Buscar dieta ou alimento">
+    <div id="cd-results" class="stack" style="gap:6px">${cdResults()}</div>
+    <div class="cd-chips">${DIETAS.filter(d => d.id !== "gestante" || S.gest.on).map(d => `<button data-diet="${d.id}" aria-pressed="${d.id === D.id}">${esc(d.nome)}</button>`).join("")}</div>
+    <div class="cd-chips small">${Object.entries(RESTR).map(([k, n]) => `<button data-restr="${k}" aria-pressed="${!!cfg.restr[k]}">${cfg.restr[k] ? "✓ " : ""}${n}</button>`).join("")}</div>
+    ${meals.map(m => `<div class="cd-meal ${feitos.includes(m.mi) ? "done" : ""}">
+      <div class="row between"><div><b class="cd-mn">${esc(m.n)}</b> <span class="muted" style="font-size:13px">${m.h}</span></div><span class="num muted" style="font-size:14px">${fmt(m.tot.k)} kcal · ${fmt(m.tot.p)} g prot</span></div>
+      ${m.items.map(it => `<div class="cd-it"><div class="grow"><span>${esc(FOODS[it.key].n)}</span><small>${esc(amt(it.key, it.g))}</small></div>
+        <span class="num muted">${fmt(mac(it.key, it.g).k)}</span>${altsOf(it.base).filter(a => okFood(a, cfg.restr)).length > 1 ? `<button class="cd-swap" data-swap="${m.mi}-${it.ii}" aria-label="Trocar ${esc(FOODS[it.key].n)}">⇄</button>` : `<span style="width:30px"></span>`}</div>`).join("")}
+      <button class="btn small ${feitos.includes(m.mi) ? "" : "primary"}" data-cdlog="${m.mi}" style="margin-top:8px">${feitos.includes(m.mi) ? "✓ Registrada" : "Registrar refeição"}</button>
+    </div>`).join("")}
+    <div class="cd-sum"><span>Total do cardápio</span><b class="num">${fmt(tot.k)} kcal · ${fmt(tot.p)} g prot · ${fmt(tot.c)} g carb · ${fmt(tot.f)} g gord</b>
+      ${Math.abs(diff) > T.k * 0.06 ? `<small>Ficou ${diff > 0 ? "acima" : "abaixo"} da meta em ${fmt(Math.abs(diff))} kcal por causa dos limites de porção. ${D.id === "lowcarb" && diff < 0 ? "O low carb é pensado para emagrecer; para ganhar massa, prefira Hipertrofia." : "Experimente outro estilo ou troque alimentos."}</small>` : ""}
+      ${tot.p < T.p * 0.9 ? `<small>Proteína ${fmt(T.p - tot.p)} g abaixo da meta. Um iogurte, ovos ou um scoop de proteína completam.</small>` : ""}</div>
+    ${Math.abs((S.metas.kcal || 0) - T.k) > 50 || Math.abs((S.metas.prot || 0) - T.p) > 5 ? `<button class="btn" id="cd-metas">Usar ${fmt(T.k)} kcal e ${fmt(T.p)} g como metas do dia</button>` : ""}
+    <p class="note" style="margin:0">⇄ troca o alimento por outro equivalente, e a quantidade é recalculada. Valores aproximados da Tabela TACO.${S.gest.on ? " Na gestação: carnes e ovos bem cozidos, laticínios pasteurizados e verduras bem higienizadas." : ""} Para dieta clínica ou alguma condição de saúde, procure um nutricionista.</p>
+  </section>`;
+}
+
 function vDieta(){
   const k = TODAY(), d = peekDay(k), t = totals(d), M = S.metas;
   const kp = Math.min(100, t.kcal / M.kcal * 100), pp = Math.min(100, t.prot / M.prot * 100);
   const over = t.kcal > M.kcal * 1.1;
   const cups = Math.ceil(M.agua / 250), full = Math.floor(t.agua / 250);
   return `<div class="stack">
+    ${cardapioCard()}
     <section class="card stack">
       <div class="meter">
         <div class="row between"><h3>Calorias</h3><span class="num">${fmt(t.kcal)} <span class="muted">/ ${fmt(M.kcal)} kcal</span></span></div>
@@ -1472,6 +1692,19 @@ document.addEventListener("click", e => {
   if (t.dataset.quick !== undefined) { const q = QUICK[+t.dataset.quick]; const p = before(); day().refeicoes.push({ id: uid(), nome: q[0], kcal: q[1], prot: q[2] }); persist(); render(); after(p); return; }
   if (t.dataset.delMeal) { const d = day(); d.refeicoes = d.refeicoes.filter(m => m.id !== t.dataset.delMeal); persist(); render(); return; }
   if (t.id === "coach-btn") return askCoach();
+  if (t.dataset.diet) { dietCfg().estilo = t.dataset.diet; cdQuery = ""; persist(); return render(); }
+  if (t.dataset.restr) { const r = dietCfg().restr; r[t.dataset.restr] = !r[t.dataset.restr]; persist(); return render(); }
+  if (t.dataset.swap) { const cfg = dietCfg(), D = DIETAS.find(d => d.id === cfg.estilo); const [mi, ii] = t.dataset.swap.split("-").map(Number);
+    const base = D.meals[mi].it[ii].f, opts = altsOf(base).filter(a => okFood(a, cfg.restr));
+    const tro = cfg.trocas[D.id] = cfg.trocas[D.id] || {}; const cur = tro[mi + "-" + ii] && opts.includes(tro[mi + "-" + ii]) ? tro[mi + "-" + ii] : (opts.includes(base) ? base : opts[0]);
+    tro[mi + "-" + ii] = opts[(opts.indexOf(cur) + 1) % opts.length]; persist(); render(); toast(FOODS[tro[mi + "-" + ii]].n); return; }
+  if (t.dataset.cdlog !== undefined) { const mi = +t.dataset.cdlog, d = day(); d.cardapio = d.cardapio || [];
+    if (d.cardapio.includes(mi)) { d.cardapio = d.cardapio.filter(x => x !== mi); d.refeicoes = d.refeicoes.filter(x => x.cd !== mi); persist(); return render(); }
+    const p = before(); const m = buildDiet().meals[mi]; d.cardapio.push(mi);
+    d.refeicoes.push({ id: uid(), nome: m.n + " (cardápio)", kcal: Math.round(m.tot.k), prot: Math.round(m.tot.p), cd: mi }); persist(); render(); after(p); return; }
+  if (t.dataset.addfood) { const k = t.dataset.addfood, x = FOODS[k], g = x.u ? x.u[1] : x.m ? x.m[1] : 100, v = mac(k, g), p = before();
+    day().refeicoes.push({ id: uid(), nome: `${x.n} (${amt(k, g)})`, kcal: Math.round(v.k), prot: Math.round(v.p * 10) / 10 }); persist(); render(); after(p); toast("Adicionado ao dia"); return; }
+  if (t.id === "cd-metas") { const T = dietTargets(); S.metas = { ...S.metas, kcal: T.k, prot: T.p }; persist(); render(); toast("Metas do dia atualizadas"); return; }
   if (t.dataset.play) return playStart(t.dataset.play);
   if (t.id === "cardio-done") { const p = before(); day().treinoOk = true; persist(); render(); after(p); return; }
   if (t.dataset.phPose) { PH.pose = t.dataset.phPose; PH.addPose = t.dataset.phPose; PH.a = PH.b = null; PH.del = null; return render(); }
@@ -1563,6 +1796,7 @@ document.addEventListener("submit", e => {
     persist(); render(); toast("Metas salvas"); }
 });
 document.addEventListener("input", e => {
+  if (e.target.id === "cd-q") { cdQuery = e.target.value; const r = $("#cd-results"); if (r) r.innerHTML = cdResults(); return; }
   if (e.target.id === "ph-cut") { PH.cut = +e.target.value; e.target.closest("section")?.querySelector(".cmp")?.style.setProperty("--cut", PH.cut + "%"); return; }
   if (e.target.id === "proj-week") { projWeek = +e.target.value; const box = $("#proj-box"); const had = document.activeElement === e.target;
     box.innerHTML = projBox(); if (had) $("#proj-week").focus(); }
